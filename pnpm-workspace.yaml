@@ -1,5 +1,7 @@
 allowBuilds:
-  better-sqlite3: true
+  # better-sqlite3 ships prebuilt N-API binaries; compiling from source would
+  # require a Python and C++ toolchain in the Docker build image.
+  better-sqlite3: false
   esbuild: true
   unrs-resolver: true
   vue-demi: true
