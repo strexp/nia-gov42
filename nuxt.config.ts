@@ -4,6 +4,13 @@
 // Naive UI, in the same style as the ePass 42 service. It makes no third-party
 // runtime requests so that it keeps working inside dn42 without access to the
 // public internet.
+import { readdirSync } from 'node:fs'
+import { join } from 'node:path'
+
+const noticeIds = readdirSync(join(process.cwd(), 'content/notices/en'))
+  .filter((name) => name.endsWith('.md'))
+  .map((name) => name.slice(0, -'.md'.length))
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-01-01',
   devtools: { enabled: false },
@@ -12,7 +19,13 @@ export default defineNuxtConfig({
   // served by the SPA shell through the static host's fallback).
   ssr: false,
 
-  modules: ['@nuxtjs/i18n', '@nuxtjs/color-mode', '@nuxtjs/sitemap', '@nuxt/eslint'],
+  modules: [
+    '@nuxt/content',
+    '@nuxtjs/i18n',
+    '@nuxtjs/color-mode',
+    '@nuxtjs/sitemap',
+    '@nuxt/eslint',
+  ],
 
   css: ['~/assets/css/main.css'],
 
@@ -59,6 +72,22 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'static',
+    prerender: {
+      // Emit a shell for every route, including each notice detail page, so
+      // deep links work without relying on the host's SPA fallback alone.
+      routes: [
+        '/',
+        '/services',
+        '/notices',
+        '/contact',
+        '/about',
+        '/opensource',
+        '/accessibility',
+        '/privacy',
+        '/terms',
+        ...noticeIds.map((id) => `/notices/${id}`),
+      ],
+    },
   },
 
   typescript: {

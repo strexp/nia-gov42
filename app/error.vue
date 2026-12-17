@@ -14,6 +14,7 @@ import {
 } from 'naive-ui'
 import { ArrowLeft } from '@lucide/vue'
 import type { NuxtError } from '#app'
+import { niaThemeOverrides } from '~/theme'
 
 const props = defineProps<{ error: NuxtError }>()
 
@@ -36,13 +37,18 @@ function goHome(): void {
 </script>
 
 <template>
-  <NConfigProvider :theme="theme" :locale="naiveLocale" :date-locale="naiveDateLocale">
+  <NConfigProvider
+    :theme="theme"
+    :theme-overrides="niaThemeOverrides"
+    :locale="naiveLocale"
+    :date-locale="naiveDateLocale"
+  >
     <NGlobalStyle />
     <div class="nia-shell">
       <a class="nia-skip-link" href="#nia-main">{{ $t('common.skipToContent') }}</a>
       <AppHeader />
       <main id="nia-main" class="nia-main" tabindex="-1">
-        <div class="nia-page">
+        <AppContainer class="nia-page">
           <NResult :status="status" :title="title" :description="description">
             <template #footer>
               <NButton type="primary" @click="goHome">
@@ -53,7 +59,7 @@ function goHome(): void {
               </NButton>
             </template>
           </NResult>
-        </div>
+        </AppContainer>
       </main>
       <AppFooter />
     </div>

@@ -2,6 +2,7 @@
 import {
   NConfigProvider,
   NGlobalStyle,
+  NMessageProvider,
   darkTheme,
   dateEnUS,
   dateZhCN,
@@ -9,6 +10,7 @@ import {
   lightTheme,
   zhCN,
 } from 'naive-ui'
+import { niaThemeOverrides } from '~/theme'
 
 const colorMode = useColorMode()
 const theme = computed(() => (colorMode.value === 'dark' ? darkTheme : lightTheme))
@@ -22,10 +24,17 @@ useHead({ htmlAttrs: { lang: () => (locale.value === 'zh' ? 'zh-CN' : 'en') } })
 </script>
 
 <template>
-  <NConfigProvider :theme="theme" :locale="naiveLocale" :date-locale="naiveDateLocale">
+  <NConfigProvider
+    :theme="theme"
+    :theme-overrides="niaThemeOverrides"
+    :locale="naiveLocale"
+    :date-locale="naiveDateLocale"
+  >
     <NGlobalStyle />
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
+    <NMessageProvider>
+      <NuxtLayout>
+        <NuxtPage />
+      </NuxtLayout>
+    </NMessageProvider>
   </NConfigProvider>
 </template>

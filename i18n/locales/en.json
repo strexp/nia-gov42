@@ -10,6 +10,7 @@
     "language": "Language",
     "toggleTheme": "Toggle colour theme",
     "navigation": "Primary navigation",
+    "menu": "Menu",
     "skipToContent": "Skip to content",
     "opensInNewTab": "opens in a new tab",
     "backToHome": "Back to home",
@@ -43,12 +44,30 @@
     "tasksTitle": "Most requested",
     "tasksDescription": "The tasks people come to the Agency for most often.",
     "tasks": {
-      "apply": "Apply for a travel document",
-      "status": "Check application status",
-      "verify": "Verify a document",
-      "lost": "Report a lost or stolen document",
-      "appointment": "Book an appointment",
-      "processing": "Check processing times"
+      "verify": {
+        "label": "Verify a travel document",
+        "description": "Look up published certificates and revocation information in the Public Key Directory."
+      },
+      "lost": {
+        "label": "Report a lost or stolen document",
+        "description": "Report a travel document or check the Stolen and Lost Travel Documents register."
+      },
+      "dsc": {
+        "label": "Apply for a Document Signer certificate",
+        "description": "Request a certificate through ePass42; approved certificates are listed in the PKD."
+      },
+      "delivery": {
+        "label": "Arrange card personalisation and delivery",
+        "description": "Order personalisation and postal delivery for an approved document."
+      },
+      "csca": {
+        "label": "Download the CSCA certificate",
+        "description": "Get the country signing certificate used to verify electronic travel documents."
+      },
+      "contact": {
+        "label": "Contact the Agency",
+        "description": "Ask about a service, arrange a visit or reach the management office."
+      }
     },
     "noticesTitle": "Latest notices",
     "noticesAll": "All notices",
@@ -58,11 +77,25 @@
   },
   "services": {
     "openService": "Open service",
+    "goToEpass": "Go to ePass42",
     "public": "Public",
     "signInRequired": "Sign-in required",
     "planned": "Planned",
     "plannedNote": "Not yet available",
     "availableNote": "Signing in and submitting applications happen in the respective service, not on this portal.",
+    "availableTitle": "Available services",
+    "searchLabel": "Search services",
+    "groupFilterLabel": "Service area",
+    "allGroups": "All service areas",
+    "clearFilters": "Clear filters",
+    "noResultsDescription": "No services match your search. Try a different term or clear the filters.",
+    "selected": "Selected for your task",
+    "helpTitle": "Not sure which service you need?",
+    "helpBody": "The common questions below explain how applications and verification work. You can also contact the Agency for help.",
+    "helpFaq": "Read common questions",
+    "helpContact": "Contact the Agency",
+    "plannedSectionTitle": "Planned services",
+    "plannedSectionDescription": "These services are announced but not yet available. They cannot be applied for online yet.",
     "groups": {
       "pki": {
         "title": "Public key infrastructure",
@@ -115,7 +148,7 @@
     "faq": {
       "apply": {
         "q": "How do I apply for a travel document?",
-        "a": "Applications are submitted through the service that handles the document. Applying for a Document Signer certificate and requesting personalisation files is done in ePass42."
+        "a": "This portal does not accept applications for travel documents. The services listed here cover Document Signer certificates, the Public Key Directory and card personalisation and delivery. For an application, contact the Agency."
       },
       "verify": {
         "q": "How is an electronic travel document verified?",
@@ -139,32 +172,17 @@
     }
   },
   "notices": {
+    "allCategories": "All",
+    "emptyCategory": "No notices in this category.",
+    "filterLabel": "Filter by category",
+    "readMore": "Read notice",
+    "detailBreadcrumb": "Notice details",
+    "back": "Back to notices",
+    "relatedServices": "Related services",
     "categories": {
       "announcement": "Announcement",
       "service": "Service update",
       "security": "Security"
-    },
-    "items": {
-      "help": {
-        "title": "Role-based help page added",
-        "summary": "The portal now includes a help page with step-by-step guidance for applicants, reviewers and certificate administrators."
-      },
-      "chinese": {
-        "title": "Interface available in Chinese",
-        "summary": "The portal can now be used in Chinese, with browser-language detection and a locale switcher."
-      },
-      "sltd": {
-        "title": "Revoked documents published as hashes",
-        "summary": "The Public Key Directory publishes revoked travel documents as SHA-256 hashes, so a document can be checked without exposing personal data."
-      },
-      "dscIssuance": {
-        "title": "Document Signer certificate issuance is live",
-        "summary": "Applicants can request a Document Signer certificate; approved certificates are issued automatically and listed in the PKD."
-      },
-      "pkdInterfaces": {
-        "title": "Public Key Directory available over REST, LDIF and LDAP",
-        "summary": "The PKD is published over REST, as an LDIF dump, and through a read-only LDAP layer for existing directory clients."
-      }
     }
   },
   "about": {
@@ -201,9 +219,15 @@
     }
   },
   "contact": {
+    "detailsTitle": "Contact details",
     "emailLabel": "Email",
     "email": "info{'@'}nia.gov.dn42",
-    "appointmentNote": "Visits are by appointment. Book one through the service that handles your application.",
+    "copyEmail": "Copy email",
+    "emailCopied": "Email address copied",
+    "emailCopyFailed": "Could not copy the address. Please select it and copy it manually.",
+    "appointmentTitle": "Visits by appointment",
+    "appointmentNote": "Visits to the management office are by appointment only. To arrange a visit, contact us by email or telephone. Applications and certificate requests are handled online through the services listed on this portal.",
+    "findService": "Find the service you need",
     "officesTitle": "Office",
     "addressLabel": "Address",
     "phoneLabel": "Telephone",

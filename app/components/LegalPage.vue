@@ -18,12 +18,14 @@ usePageSeo({
 </script>
 
 <template>
-  <div class="nia-page">
-    <PageHeader :title="title" :subtitle="t(`legal.${section}.description`)" />
-    <NSpace vertical size="medium">
-      <NP v-for="(paragraph, index) in paragraphs" :key="index" depth="2">
-        {{ paragraph }}
-      </NP>
+  <AppContainer class="nia-page">
+    <NSpace vertical :size="32">
+      <PageHeader :title="title" :subtitle="t(`legal.${section}.description`)" />
+      <NSpace vertical :size="16">
+        <NP v-for="(paragraph, index) in paragraphs" :key="index" depth="2">
+          {{ paragraph }}
+        </NP>
+      </NSpace>
     </NSpace>
-  </div>
+  </AppContainer>
 </template>

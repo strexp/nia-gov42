@@ -10,6 +10,7 @@
     "language": "语言",
     "toggleTheme": "切换配色主题",
     "navigation": "主导航",
+    "menu": "菜单",
     "skipToContent": "跳到主要内容",
     "opensInNewTab": "在新标签页打开",
     "backToHome": "返回首页",
@@ -43,12 +44,30 @@
     "tasksTitle": "热门事项",
     "tasksDescription": "公众最常办理的事项。",
     "tasks": {
-      "apply": "申请旅行证件",
-      "status": "查询申请进度",
-      "verify": "核验证件",
-      "lost": "挂失或报失证件",
-      "appointment": "预约办理",
-      "processing": "查询办理时限"
+      "verify": {
+        "label": "核验旅行证件",
+        "description": "在公钥目录中查询已发布的证书与吊销信息。"
+      },
+      "lost": {
+        "label": "挂失或报失证件",
+        "description": "报失旅行证件，或查询被盗及遗失旅行证件登记册。"
+      },
+      "dsc": {
+        "label": "申请文档签名证书",
+        "description": "通过 ePass42 申请证书；获批证书将列入公钥目录。"
+      },
+      "delivery": {
+        "label": "办理卡片个性化与配送",
+        "description": "为已批准的证件办理个性化与邮寄。"
+      },
+      "csca": {
+        "label": "下载 CSCA 证书",
+        "description": "获取用于核验电子旅行证件的国家签名证书。"
+      },
+      "contact": {
+        "label": "联系本局",
+        "description": "咨询服务、安排来访或联系管理办公室。"
+      }
     },
     "noticesTitle": "最新公告",
     "noticesAll": "全部公告",
@@ -58,11 +77,25 @@
   },
   "services": {
     "openService": "打开服务",
+    "goToEpass": "前往 ePass42",
     "public": "公开",
     "signInRequired": "需要登录",
     "planned": "计划中",
     "plannedNote": "尚未开放",
     "availableNote": "登录与提交申请均在相应服务中进行，本门户不办理。",
+    "availableTitle": "可用服务",
+    "searchLabel": "搜索服务",
+    "groupFilterLabel": "服务领域",
+    "allGroups": "全部服务领域",
+    "clearFilters": "清除筛选",
+    "noResultsDescription": "没有匹配的服务。请尝试其他关键词或清除筛选条件。",
+    "selected": "与您所选事项相关",
+    "helpTitle": "不确定该选哪项服务？",
+    "helpBody": "下方常见问题说明了申请与核验的办理方式。您也可以联系本局寻求帮助。",
+    "helpFaq": "查看常见问题",
+    "helpContact": "联系本局",
+    "plannedSectionTitle": "计划中的服务",
+    "plannedSectionDescription": "以下服务已公布但尚未开放，目前不能在线申请。",
     "groups": {
       "pki": {
         "title": "公钥基础设施",
@@ -115,7 +148,7 @@
     "faq": {
       "apply": {
         "q": "如何申请旅行证件？",
-        "a": "申请通过办理该证件的服务提交。申请文档签名证书与个性化文件均在 ePass42 中办理。"
+        "a": "本门户不受理旅行证件申请。此处列出的服务涵盖文档签名证书、公钥目录以及卡片个性化与配送。如需申请证件，请联系本局。"
       },
       "verify": {
         "q": "电子旅行证件如何核验？",
@@ -139,32 +172,17 @@
     }
   },
   "notices": {
+    "allCategories": "全部",
+    "emptyCategory": "该类别下暂无公告。",
+    "filterLabel": "按类别筛选",
+    "readMore": "查看公告",
+    "detailBreadcrumb": "公告详情",
+    "back": "返回公告列表",
+    "relatedServices": "相关服务",
     "categories": {
       "announcement": "公告",
       "service": "服务更新",
       "security": "安全"
-    },
-    "items": {
-      "help": {
-        "title": "新增基于角色的使用指南",
-        "summary": "门户新增使用指南页面，为申请人、审核员与证书管理员提供分步操作说明。"
-      },
-      "chinese": {
-        "title": "界面已支持中文",
-        "summary": "门户现可使用中文，支持浏览器语言检测与语言切换。"
-      },
-      "sltd": {
-        "title": "已吊销证件以哈希形式发布",
-        "summary": "公钥目录以 SHA-256 哈希形式发布已吊销的旅行证件，可在不暴露个人信息的前提下核验证件。"
-      },
-      "dscIssuance": {
-        "title": "文档签名证书签发已上线",
-        "summary": "申请人可申请文档签名证书；审核通过后证书将自动签发并列入 PKD。"
-      },
-      "pkdInterfaces": {
-        "title": "公钥目录支持 REST、LDIF 与 LDAP 访问",
-        "summary": "PKD 可通过 REST、LDIF 导出以及只读 LDAP 层访问，兼容现有的目录客户端。"
-      }
     }
   },
   "about": {
@@ -201,9 +219,15 @@
     }
   },
   "contact": {
+    "detailsTitle": "联系方式",
     "emailLabel": "电子邮箱",
     "email": "info{'@'}nia.gov.dn42",
-    "appointmentNote": "来访需预约，请通过办理您申请的服务进行预约。",
+    "copyEmail": "复制邮箱",
+    "emailCopied": "邮箱地址已复制",
+    "emailCopyFailed": "无法复制邮箱地址，请手动选择并复制。",
+    "appointmentTitle": "来访需预约",
+    "appointmentNote": "前往管理办公室来访需提前预约。请通过电子邮件或电话与我们联系安排。申请与证书办理请通过本门户列出的相应服务在线完成。",
+    "findService": "查找相应服务",
     "officesTitle": "办公地点",
     "addressLabel": "地址",
     "phoneLabel": "电话",

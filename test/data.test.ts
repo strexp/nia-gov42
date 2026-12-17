@@ -2,20 +2,20 @@ import { describe, expect, it } from 'vitest'
 import { serviceGroups } from '../app/data/services'
 import { legalNavigation, primaryNavigation } from '../app/data/navigation'
 import { offices } from '../app/data/contact'
-import { notices } from '../app/data/notices'
 import { tasks } from '../app/data/tasks'
 import { directorates } from '../app/data/about'
 import { partners } from '../app/data/partners'
 import { EPASS_URL } from '../app/data/links'
+import { noticeCategoryOrder } from '../app/types/notice'
 import en from '../i18n/locales/en.json'
 
-type Json = { [key: string]: Json | string } | string
+type Json = { [key: string]: Json } | string | string[]
 
-function resolve(path: string): string | undefined {
+function resolve(path: string): Json | undefined {
   return path.split('.').reduce<Json | undefined>((acc, key) => {
-    if (acc && typeof acc === 'object') return acc[key]
+    if (acc && typeof acc === 'object' && !Array.isArray(acc)) return acc[key]
     return undefined
-  }, en as Json) as string | undefined
+  }, en as Json)
 }
 
 const services = serviceGroups.flatMap((group) => group.services)
@@ -28,17 +28,14 @@ const keys: string[] = [
       service.nameKey,
       service.summaryKey,
       ...(service.platformKey ? [service.platformKey] : []),
+      ...(service.actionKey ? [service.actionKey] : []),
     ]),
   ]),
   ...primaryNavigation.map((item) => item.key),
   ...legalNavigation.map((item) => item.key),
   ...offices.flatMap((office) => [office.nameKey, office.addressKey, office.hoursKey]),
-  ...notices.flatMap((notice) => [
-    `notices.items.${notice.id}.title`,
-    `notices.items.${notice.id}.summary`,
-    `notices.categories.${notice.category}`,
-  ]),
-  ...tasks.map((task) => task.labelKey),
+  ...noticeCategoryOrder.map((category) => `notices.categories.${category}`),
+  ...tasks.flatMap((task) => [task.labelKey, task.descriptionKey]),
   ...directorates.flatMap((directorate) => [directorate.nameKey, directorate.descriptionKey]),
   ...partners.flatMap((partner) => [partner.nameKey, partner.descriptionKey]),
 ]
@@ -75,10 +72,28 @@ describe('service catalogue', () => {
     }
   })
 
+  it('gives every available service an action label', () => {
+    for (const service of services) {
+      if (!service.planned) expect(service.actionKey, service.id).toBeTruthy()
+    }
+  })
+
   it('makes the delivery service available through the ePass 42 platform', () => {
     const delivery = services.find((service) => service.id === 'card-delivery')
     expect(delivery?.planned).not.toBe(true)
     expect(delivery?.href).toBe(EPASS_URL)
     expect(delivery?.platformKey).toBe('platforms.epass42')
+  })
+})
+
+describe('task shortcuts', () => {
+  it('focuses an available service when linking into the catalogue', () => {
+    for (const task of tasks) {
+      const focus = new URL(task.to, 'https://nia.gov.dn42').searchParams.get('focus')
+      if (!focus) continue
+      const service = services.find((item) => item.id === focus)
+      expect(service, task.id).toBeDefined()
+      expect(service?.planned, task.id).not.toBe(true)
+    }
   })
 })

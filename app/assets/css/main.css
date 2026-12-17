@@ -1,10 +1,12 @@
 /*
  * Minimal shell styles for the NIA portal. Everything else is provided by
  * Naive UI, so this file only defines the page container, the flex shell and a
- * monospace helper.
+ * few small helpers.
  */
 :root {
   --nia-max-width: 1120px;
+  --nia-gutter: clamp(16px, 4vw, 32px);
+  --nia-hairline: rgba(128, 128, 128, 0.18);
 }
 
 html,
@@ -41,10 +43,47 @@ a {
   flex: 1;
 }
 
-.nia-page {
+/* Shared width and gutters for the header, page content and footer. */
+.nia-container {
+  box-sizing: border-box;
+  width: 100%;
   max-width: var(--nia-max-width);
   margin: 0 auto;
-  padding: 24px 16px 64px;
+  padding: 0 var(--nia-gutter);
+}
+
+.nia-page {
+  padding-top: 36px;
+  padding-bottom: 80px;
+}
+
+/* Inline link that combines a label with a trailing icon. */
+.nia-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Shared title treatment for cards that use NText. */
+.nia-card-title {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.nia-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.n-h1 {
+  line-height: 1.25;
+}
+.n-h2 {
+  line-height: 1.35;
+}
+.n-h3 {
+  line-height: 1.4;
 }
 
 .nia-mono {
@@ -103,5 +142,12 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .nia-page {
+    padding-top: 24px;
+    padding-bottom: 56px;
   }
 }

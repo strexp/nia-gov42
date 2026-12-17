@@ -34,6 +34,8 @@ export interface Service {
   to?: string
   /** External URL, for services hosted elsewhere. */
   href?: string
+  /** i18n key for the action label, when the default would be misleading. */
+  actionKey?: string
   /** Whether the service can be used without signing in. */
   public?: boolean
   /** Whether the service is announced but not yet available. */
@@ -61,6 +63,7 @@ export const serviceGroups: ServiceGroup[] = [
         summaryKey: 'services.items.csca.summary',
         icon: ShieldCheck,
         href: EPASS_URL,
+        actionKey: 'services.goToEpass',
         public: true,
         platformKey: EPASS,
       },
@@ -70,6 +73,7 @@ export const serviceGroups: ServiceGroup[] = [
         summaryKey: 'services.items.dsc.summary',
         icon: FileBadge,
         href: EPASS_URL,
+        actionKey: 'services.goToEpass',
         platformKey: EPASS,
       },
       {
@@ -78,6 +82,7 @@ export const serviceGroups: ServiceGroup[] = [
         summaryKey: 'services.items.pkd.summary',
         icon: FolderTree,
         href: EPASS_URL,
+        actionKey: 'services.goToEpass',
         public: true,
         platformKey: EPASS,
       },
@@ -94,6 +99,7 @@ export const serviceGroups: ServiceGroup[] = [
         summaryKey: 'services.items.sltd.summary',
         icon: FileWarning,
         href: EPASS_URL,
+        actionKey: 'services.goToEpass',
         public: true,
         platformKey: EPASS,
       },
@@ -103,6 +109,7 @@ export const serviceGroups: ServiceGroup[] = [
         summaryKey: 'services.items.cardDelivery.summary',
         icon: Truck,
         href: EPASS_URL,
+        actionKey: 'services.goToEpass',
         platformKey: EPASS,
       },
     ],
